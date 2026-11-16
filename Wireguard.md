@@ -3,8 +3,9 @@
 --- 
 
 
-# Annezia WG
+# Amnezia WG
 
+https://github.com/bivlked/amneziawg-installer
 
 
 ```bash
