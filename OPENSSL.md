@@ -60,8 +60,13 @@ sudo openssl pkcs12 -export -in certificate.crt -inkey certificate.key -out cert
 ```
 ### Информация о файле сертификата PKCS#12 (для *.pfx или *.p12):
 ```bash
-sudo openssl pkcs12 -info -in /tmp/keyStore.p12
+sudo openssl pkcs12 -info -in /tmp/keyStore.p12 -nokeys
 ```
+#### Посмотреть информацию обо всех сертификатах цепочки (если в файле лежат еще и промежуточные/корневые сертификаты):
+```bash
+openssl pkcs12 -in ~/Desktop/USER.p12 -nokeys | openssl crl2pkcs7 -nocrl -certfile /dev/stdin | openssl pkcs7 -print_certs -text -noout
+```
+
 ### Информации о закрытом ключе:
 ```bash
 sudo openssl rsa -noout -text -in /tmp/private.key
