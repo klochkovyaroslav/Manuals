@@ -137,6 +137,7 @@ include "/etc/named.rfc1912.zones";
 include "/etc/named.root.key";
 ```
 ##### Еще пример конфигурационного файла в Debian13
+#### Базовая конфигурация BIND (named.conf.options)
 ```bash
 sudo nano /etc/bind/named.conf.options
 ```
