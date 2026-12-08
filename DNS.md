@@ -594,7 +594,23 @@ sudo kill -HUP `ps aux | grep named | grep -v grep | awk '{print $2}'`
 sudo systemctl reload named.service
 sudo systemctl status named.service
 ```
+
+---
+
+## Trubleshooting
 #### Для проверки наличия SOA-записи с другого хоста в сети 
+
+#### Узнайть, какие DNS-серверы отвечают за зону infra.seti.ru
+```bash
+dig NS infra.seti.ru +short
+```
+#### Запрашиваем A-запись напрямую у полученного NS-сервера()
+dig @ns1.seti.ru stells.infra.seti.ru +norecurse
+
+Флаг +norecurse говорит серверу: «Не ищи ответ в кэше и не спрашивай других,  
+ответь только если эта зона хранится непосредственно у тебя». В ответе должен появиться флаг aa (Authoritative Answer).  
+
+
 ```bash
 dig @192.168.56.10 -t SOA klochkov.int
 ```
@@ -605,6 +621,10 @@ dig @127.0.0.1 google.com
 ```bash
 nslookup vcs.esxi.localdomain 10.100.4.244
 ```
+
+
+
+
 
 # 🐳 Docker Monitoring Stack — cAdvisor + Prometheus + Grafana
 Проект для мониторинга Docker-контейнеров в домашней или тестовой среде. Позволяет отслеживать загрузку CPU, RAM, дисков, сети и состояние каждого контейнера.
