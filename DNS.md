@@ -42,11 +42,11 @@ dig TXT github.com
 nslookup github.com
 ```
 ----
-## Установка сервера DNS BIND
+# Установка сервера DNS BIND
 
 #### Установить bind в Debian/Ubuntu
 ```bash
-sudo apt install bind9 dnsutils
+sudo apt install bind9 bind9utils dnsutils
 ```
 
 #### Установить bind в Centos/RHEL
