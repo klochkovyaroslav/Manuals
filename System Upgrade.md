@@ -27,3 +27,6 @@ sudo apt dist-upgrade
 ```bash
 sudo do-release-upgrade
 ```
+
+
+[Как узнать версию LINUX](Как%узнать%версию%LINUX.md)
