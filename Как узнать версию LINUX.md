@@ -12,7 +12,7 @@ sudo cat /etc/issue
 sudo cat /etc/debian_version
 cat /proc/version | awk '{print $6,$7}'
 ```
-[Сделать Upgrade системы](System-Upgrade.md)
+[Сделать Upgrade системы](System%20Upgrade.md)
 
 ## RedHat
 
