@@ -396,3 +396,9 @@ ssh yklochkov@192.168.20.5 -o PreferredAuthentications=publickey -o PubkeyAccept
 ```bash
 ssh -o ProxyCommand="ncat --proxy-type socks5 --proxy 192.168.1.100:1080 %h %p" user@222.222.222.22
 ```
+
+---
+# SSH Туннели
+
+<img width="1636" height="707" alt="image" src="https://github.com/user-attachments/assets/de7b676c-f1df-4e2b-956c-850d3501664a" />
+
