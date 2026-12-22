@@ -23,9 +23,9 @@ gpg --dry-run --quiet --no-keyring --import --import-options import-show /usr/sh
 ```
 
 	Вывод команды должен содержать полный отпечаток ключа 573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62:  
-> pub   rsa2048 2011-08-19 [SC] [expires: 2024-06-14]
->      573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62
-> uid                      nginx signing key <signing-key@nginx.com>
+> pub   rsa2048 2011-08-19 [SC] [expires: 2024-06-14]  
+>      573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62  
+> uid  nginx signing key <signing-key@nginx.com>  
 
 
 \\\\\\\\\\\\\\\\\\\\\\\\\\\\ Debian \\\\\\\\\\\\\\\\\\\\\\\\\\\\\  
