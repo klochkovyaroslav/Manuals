@@ -1,37 +1,51 @@
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Установка - NGINX Debian, Ubuntu \\\\\\\\\\\\\\\\\\\\\\\\\\
+# \\\\\\\\\\\\\\\\\\\\\\\\\\\\ Установка - NGINX Debian, Ubuntu \\\\\\\\\\\\\\\\\\\\\\\\\\
 
-	Установка и настройка прокси-сервера
-	Установите пакеты, необходимые для подключения apt-репозитория:
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Debian \\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+	Установка и настройка прокси-сервера  
+	Установите пакеты, необходимые для подключения apt-репозитория:  
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Debian \\\\\\\\\\\\\\\\\\\\\\\\\\\\\  
+```bash
 sudo apt install curl gnupg2 ca-certificates lsb-release debian-archive-keyring
+```
 
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Ubuntu \\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Ubuntu \\\\\\\\\\\\\\\\\\\\\\\\\\\\\  
+```bash
 sudo apt install curl gnupg2 ca-certificates lsb-release ubuntu-keyring
+```
 
-	Импортировать официальный ключ, используемый apt для проверки подлинности пакетов. Скачайте ключ
+	Импортировать официальный ключ, используемый apt для проверки подлинности пакетов. Скачайте ключ  
+```bash
 curl https://nginx.org/keys/nginx_signing.key | gpg --dearmor | sudo tee /usr/share/keyrings/nginx-archive-keyring.gpg >/dev/null
+```
 
-	Проверьте, верный ли ключ был загружен:
+	Проверьте, верный ли ключ был загружен:  
+```bash
 gpg --dry-run --quiet --no-keyring --import --import-options import-show /usr/share/keyrings/nginx-archive-keyring.gpg
+```
 
-	Вывод команды должен содержать полный отпечаток ключа 573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62:
-pub   rsa2048 2011-08-19 [SC] [expires: 2024-06-14]
-      573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62
-uid                      nginx signing key <signing-key@nginx.com>
+	Вывод команды должен содержать полный отпечаток ключа 573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62:  
+> pub   rsa2048 2011-08-19 [SC] [expires: 2024-06-14]
+>      573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62
+> uid                      nginx signing key <signing-key@nginx.com>
 
 
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Debian \\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-	Для подключения apt-репозитория для стабильной версии nginx, выполните следующую команду:
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Debian \\\\\\\\\\\\\\\\\\\\\\\\\\\\\  
+	Для подключения apt-репозитория для стабильной версии nginx, выполните следующую команду:  
+```bash
 echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] \
 http://nginx.org/packages/debian `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
+```
 
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Ubuntu \\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-	Для подключения apt-репозитория для стабильной версии nginx, выполните следующую команду:
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Ubuntu \\\\\\\\\\\\\\\\\\\\\\\\\\\\\  
+	Для подключения apt-репозитория для стабильной версии nginx, выполните следующую команду:  
+```bash
 echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] \
 http://nginx.org/packages/debian `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
+```
 
-	Для использования пакетов из оффициального репозитория вместо распространяемых в дистрибутиве, настройте закрепление:
+	Для использования пакетов из оффициального репозитория вместо распространяемых в дистрибутиве, настройте закрепление:  
+```bash
 echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n"     | sudo tee /etc/apt/preferences.d/99nginx
+```
 
 	Установить nginx:
 sudo apt update
@@ -40,7 +54,7 @@ sudo systemctl status nginx.service
 
 
 
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\ Установка NGINX - CentOS, Oracle Linux, Rocky Linux, AlmaLinux \\\\\\\\\\\\\\\\\\\\\\\\\\
+# \\\\\\\\\\\\\\\\\\\\\\\\\\\\ Установка NGINX - CentOS, Oracle Linux, Rocky Linux, AlmaLinux \\\\\\\\\\\\\\\\\\\\\\\\\\
 
 	Установите пакеты, необходимые для подключения yum-репозитория:
 ```bash
