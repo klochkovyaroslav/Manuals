@@ -1,4 +1,4 @@
-# \\\\\\\\\\\\\\\\\\\\\\\\\\\\ Установка - NGINX Debian, Ubuntu \\\\\\\\\\\\\\\\\\\\\\\\\\
+# Установка - NGINX Debian, Ubuntu
 
 	Установка и настройка прокси-сервера  
 	Установите пакеты, необходимые для подключения apt-репозитория:  
@@ -47,14 +47,16 @@ http://nginx.org/packages/debian `lsb_release -cs` nginx" | sudo tee /etc/apt/so
 echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n"     | sudo tee /etc/apt/preferences.d/99nginx
 ```
 
-	Установить nginx:
+	Установить nginx:  
+```bash
 sudo apt update
 sudo apt install nginx
 sudo systemctl status nginx.service
+```
 
 
 
-# \\\\\\\\\\\\\\\\\\\\\\\\\\\\ Установка NGINX - CentOS, Oracle Linux, Rocky Linux, AlmaLinux \\\\\\\\\\\\\\\\\\\\\\\\\\
+# Установка NGINX - CentOS, Oracle Linux, Rocky Linux, AlmaLinux
 
 	Установите пакеты, необходимые для подключения yum-репозитория:
 ```bash
@@ -62,6 +64,7 @@ sudo yum install yum-utils
 ```
 
 	Для подключения yum-репозитория создайте файл с именем /etc/yum.repos.d/nginx.repo
+```
 [nginx-stable]
 name=nginx stable repo
 baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
@@ -77,10 +80,13 @@ gpgcheck=1
 enabled=0
 gpgkey=https://nginx.org/keys/nginx_signing.key
 module_hotfixes=true
+```
 
 
 	По умолчанию используется репозиторий для стабильной версии nginx. Если предпочтительно использовать пакеты для основной версии nginx, выполните следующую команду:
+```bash
 sudo yum-config-manager --enable nginx-mainline
+```
 
 	Чтобы установить nginx, выполните следующую команду:
 ```bash
