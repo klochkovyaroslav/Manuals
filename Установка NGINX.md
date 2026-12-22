@@ -58,12 +58,12 @@ sudo systemctl status nginx.service
 
 # Установка NGINX - CentOS, Oracle Linux, Rocky Linux, AlmaLinux
 
-	Установите пакеты, необходимые для подключения yum-репозитория:
+	Установите пакеты, необходимые для подключения yum-репозитория:  
 ```bash
 sudo yum install yum-utils
 ```
 
-	Для подключения yum-репозитория создайте файл с именем /etc/yum.repos.d/nginx.repo
+	Для подключения yum-репозитория создайте файл с именем /etc/yum.repos.d/nginx.repo  
 ```
 [nginx-stable]
 name=nginx stable repo
@@ -83,16 +83,16 @@ module_hotfixes=true
 ```
 
 
-	По умолчанию используется репозиторий для стабильной версии nginx. Если предпочтительно использовать пакеты для основной версии nginx, выполните следующую команду:
+	По умолчанию используется репозиторий для стабильной версии nginx. Если предпочтительно использовать пакеты для основной версии nginx, выполните следующую команду:  
 ```bash
 sudo yum-config-manager --enable nginx-mainline
 ```
 
-	Чтобы установить nginx, выполните следующую команду:
+	Чтобы установить nginx, выполните следующую команду:  
 ```bash
 sudo yum install nginx
 ```
-	Посмотреть топ-10 ip адресов пытающиххся подключаться к nginx за секунду
+	Посмотреть топ-10 ip адресов пытающиххся подключаться к nginx за секунду  
 ```bash
 awk '{print $1}' /var/log/access.log | sort | uniq -c | sort -rn | head
 ```
