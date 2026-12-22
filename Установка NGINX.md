@@ -30,6 +30,7 @@ gpg --dry-run --quiet --no-keyring --import --import-options import-show /usr/sh
 
 \\\\\\\\\\\\\\\\\\\\\\\\\\\\ Debian \\\\\\\\\\\\\\\\\\\\\\\\\\\\\  
 	Для подключения apt-репозитория для стабильной версии nginx, выполните следующую команду:  
+	
 ```bash
 echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] \
 http://nginx.org/packages/debian `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
@@ -37,12 +38,14 @@ http://nginx.org/packages/debian `lsb_release -cs` nginx" | sudo tee /etc/apt/so
 
 \\\\\\\\\\\\\\\\\\\\\\\\\\\\ Ubuntu \\\\\\\\\\\\\\\\\\\\\\\\\\\\\  
 	Для подключения apt-репозитория для стабильной версии nginx, выполните следующую команду:  
+	
 ```bash
 echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] \
 http://nginx.org/packages/debian `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
 ```
 
 	Для использования пакетов из оффициального репозитория вместо распространяемых в дистрибутиве, настройте закрепление:  
+	
 ```bash
 echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n"     | sudo tee /etc/apt/preferences.d/99nginx
 ```
