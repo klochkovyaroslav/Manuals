@@ -133,3 +133,17 @@ systemctl mask nginx.service
 ```bash
 systemctl unmask nginx.service
 ```
+
+
+---
+
+
+# Troubleshooting
+
+#### Посмотреть сколько загружилась система
+```bash
+systemd-analyze
+```
+```bash
+systemd-analyze blame | head -5
+```
